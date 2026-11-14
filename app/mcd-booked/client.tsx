@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Search, Loader2, MapPin, User, Calendar, ChevronLeft, ChevronRight, ChevronDown, Building2, ShieldCheck, AlertTriangle, Phone } from "lucide-react";
+import { Search, Loader2, MapPin, User, Calendar, ChevronLeft, ChevronRight, ChevronDown, Building2, ShieldCheck, AlertTriangle, Phone, X, FileText } from "lucide-react";
 import Link from "next/link";
 
 const API_URL = "/api/mcd";
@@ -13,9 +13,26 @@ interface Zone {
 
 interface PropertyResult {
   booking_id: string;
+  booking_file_number?: string;
   owner_name: string;
   address: string;
   booking_date: string;
+  unbooking_date?: string;
+  request_info_guid?: string;
+  is_booked?: boolean | null;
+}
+
+interface PropertyDocument {
+  slNo?: number;
+  docs_submission_info_guid?: string;
+  docs_code?: string;
+  docs_name_en?: string;
+  docs_uri?: string;
+  isActive?: boolean;
+  issuedDate?: string;
+  section?: string;
+  documentNo?: string;
+  remarks?: string;
 }
 
 export default function MCDBookedPage() {
@@ -32,6 +49,10 @@ export default function MCDBookedPage() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [zoneSearch, setZoneSearch] = useState("");
   const [filterText, setFilterText] = useState("");
+  const [statusRow, setStatusRow] = useState<PropertyResult | null>(null);
+  const [statusDocs, setStatusDocs] = useState<PropertyDocument[]>([]);
+  const [statusLoading, setStatusLoading] = useState(false);
+  const [statusError, setStatusError] = useState("");
   const dropdownRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const perPage = 10;
@@ -107,6 +128,32 @@ export default function MCDBookedPage() {
       setError("Search failed. Please try again.");
     }
     setLoading(false);
+  };
+
+  const openStatus = async (row: PropertyResult) => {
+    setStatusRow(row);
+    setStatusDocs([]);
+    setStatusError("");
+    setStatusLoading(true);
+    try {
+      const res = await fetch(`/api/mcd/documents?regNumber=${encodeURIComponent(row.booking_id)}`);
+      const data = await res.json().catch(() => null);
+      setStatusDocs(Array.isArray(data)
+        ? data.filter((d: PropertyDocument) => d.docs_uri && d.isActive)
+        : []);
+      if (!res.ok) {
+        setStatusError("Property Status Not Available");
+      }
+    } catch {
+      setStatusError("Property Status Not Available");
+    }
+    setStatusLoading(false);
+  };
+
+  const closeStatus = () => {
+    setStatusRow(null);
+    setStatusDocs([]);
+    setStatusError("");
   };
 
   return (
@@ -347,7 +394,13 @@ export default function MCDBookedPage() {
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex-1 min-w-0">
                             {item.booking_id && (
-                              <span className="text-xs font-bold text-gold-accent uppercase tracking-wider block mb-1">ID: {item.booking_id}</span>
+                              <button
+                                type="button"
+                                onClick={() => openStatus(item)}
+                                className="text-xs font-bold text-gold-accent uppercase tracking-wider block mb-1 hover:underline cursor-pointer text-left"
+                              >
+                                ID: {item.booking_id}
+                              </button>
                             )}
                             {item.owner_name && (
                               <div className="flex items-center gap-2 mb-1">
@@ -530,6 +583,84 @@ export default function MCDBookedPage() {
           </div>
         </div>
       </div>
+      {statusRow && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-primary-navy/80 backdrop-blur-md" onClick={closeStatus} />
+          <div className="relative bg-white border-[3px] border-primary-navy max-w-3xl w-full max-h-[90dvh] overflow-y-auto">
+            <div className="bg-primary-navy p-4 sm:p-5 flex items-center justify-between">
+              <h3 className="text-base sm:text-lg font-bold text-white">PROPERTY STATUS</h3>
+              <button onClick={closeStatus} className="w-8 h-8 flex items-center justify-center text-white/80 hover:text-white transition-colors">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-4 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-sm font-semibold text-secondary-text">Booking ID:</span>
+                <span className="text-sm font-bold text-primary-navy">{statusRow.booking_id}</span>
+                <span className={`text-xs font-bold uppercase tracking-wider px-3 py-1 ${
+                  statusRow.is_booked === false
+                    ? "bg-green-100 text-green-700"
+                    : "bg-red-100 text-red-700"
+                }`}>
+                  {statusRow.is_booked === false ? "Unbooked" : "Booked"}
+                </span>
+              </div>
+              {statusRow.owner_name && (
+                <p className="text-sm text-secondary-text"><span className="font-semibold text-primary-navy">Owner:</span> {statusRow.owner_name}</p>
+              )}
+              {statusRow.address && (
+                <p className="text-sm text-secondary-text"><span className="font-semibold text-primary-navy">Address:</span> {statusRow.address}</p>
+              )}
+              {statusRow.booking_date && (
+                <p className="text-sm text-secondary-text"><span className="font-semibold text-primary-navy">Booking Date:</span> {statusRow.booking_date}</p>
+              )}
+
+              {statusLoading ? (
+                <div className="py-8 flex items-center justify-center">
+                  <Loader2 className="w-6 h-6 animate-spin text-gold-accent" />
+                </div>
+              ) : statusError ? (
+                <p className="text-sm text-red-600">{statusError}</p>
+              ) : statusDocs.length === 0 ? (
+                <p className="text-sm text-secondary-text">Not available</p>
+              ) : (
+                <div className="overflow-x-auto border border-border-color">
+                  <table className="w-full text-sm">
+                    <thead className="bg-page-bg">
+                      <tr>
+                        <th className="px-3 py-2 text-left font-semibold text-primary-navy">S.No</th>
+                        <th className="px-3 py-2 text-left font-semibold text-primary-navy">Status</th>
+                        <th className="px-3 py-2 text-left font-semibold text-primary-navy">Date</th>
+                        <th className="px-3 py-2 text-left font-semibold text-primary-navy">Document</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border-color">
+                      {statusDocs.map((d, i) => (
+                        <tr key={i} className="hover:bg-gold-accent/5">
+                          <td className="px-3 py-2 text-secondary-text">{d.slNo ?? i + 1}</td>
+                          <td className="px-3 py-2 text-secondary-text">{d.docs_code || d.docs_name_en || "-"}</td>
+                          <td className="px-3 py-2 text-secondary-text">{d.issuedDate || "-"}</td>
+                          <td className="px-3 py-2">
+                            <a
+                              href={`/api/mcd/pdf?docsUri=${encodeURIComponent(d.docs_submission_info_guid || "")}&certreqinfoguid=${encodeURIComponent(statusRow.request_info_guid || "")}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-gold-accent hover:underline font-medium"
+                            >
+                              <FileText className="w-4 h-4" />
+                              PDF
+                            </a>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
