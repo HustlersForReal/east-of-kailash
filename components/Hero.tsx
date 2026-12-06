@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search, MapPin, Building2, TrendingUp, Plus, Briefcase, Send, Gift } from 'lucide-react';
 import { areaProfiles } from '@/lib/data';
@@ -15,10 +16,9 @@ const quickFilters: never[] = [];
 
 export function Hero() {
   return (
-    /* Header now carries TopBenefitsMarquee, so it is 7rem tall below sm and
-       7.5rem from sm up. min-h matches so header + hero still fill exactly one
-       screen instead of overflowing it by the marquee's height. */
-    <section className="relative w-full overflow-hidden min-h-[calc(100svh-7rem)] sm:min-h-[calc(100svh-7.5rem)] flex flex-col justify-between items-center pt-4 sm:pt-6 lg:pt-8 pb-0">
+    /* The benefits strip now lives below the hero, so the header is just the
+       nav row. min-h matches it so header + hero fill exactly one screen. */
+    <section className="relative w-full overflow-hidden min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex flex-col justify-between items-center pt-4 sm:pt-6 lg:pt-8 pb-0">
       <video autoPlay loop muted playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover object-center">
         <source src="https://res.cloudinary.com/s8hu1xkw/video/upload/v1789155623/EOK-FInal-compressed_yz0ahn.mp4" type="video/mp4" />
       </video>
@@ -26,6 +26,7 @@ export function Hero() {
       <div className="absolute inset-0 bg-primary-navy/30" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-4 py-2 sm:py-4 text-center sm:px-6 lg:px-8">
+        <RolePills />
         <NameBlocks />
         <Headline />
         <Subtitle />
@@ -34,12 +35,50 @@ export function Hero() {
         <div className="mt-7 sm:mt-9">
           <ReferEarn />
         </div>
+        <div className="mt-6 flex justify-center sm:mt-8">
+          <Link
+            href="/#services"
+            className="inline-flex items-center gap-1.5 border border-gold-accent/70 bg-white/5 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-gold-accent hover:text-primary-navy sm:text-xs"
+          >
+            <Briefcase className="h-3.5 w-3.5" />
+            Our Services
+          </Link>
+        </div>
       </div>
 
       <div className="relative z-10 w-full mt-auto">
         <ServicesMarquee />
       </div>
     </section>
+  );
+}
+
+function RolePills() {
+  const roles = [
+    { label: 'Buyer', href: '/solutions/buyer' },
+    { label: 'Seller', href: '/solutions/seller' },
+    { label: 'NRI', href: '/solutions/nri' },
+    { label: 'Landlord', href: '/solutions/landlord' },
+    { label: 'Tenant', href: '/solutions/tenant' },
+    { label: 'Builder/Developer', href: '/solutions/developer' },
+    { label: 'Real Estate Professional', href: '/solutions/real-estate-professional' },
+  ];
+
+  const pill = (r: (typeof roles)[number]) => (
+    <Link
+      key={r.href}
+      href={r.href}
+      className="shrink-0 border border-gold-accent/70 bg-white/5 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-gold-accent hover:text-primary-navy sm:text-xs"
+    >
+      {r.label}
+    </Link>
+  );
+
+  return (
+    <div className="mb-12 w-full sm:mb-16 lg:mb-20">
+      <div className="hidden flex-wrap justify-center gap-2 sm:flex">{roles.map(pill)}</div>
+      <div className="thin-scroll flex gap-2 overflow-x-auto px-1 sm:hidden">{roles.map(pill)}</div>
+    </div>
   );
 }
 
@@ -348,14 +387,6 @@ function Chips() {
       >
         <Gift className="w-3.5 h-3.5" />
         Special Offers
-      </button>
-      {/* Scrolls to the "Actions Speaks Louder Than Words" section. */}
-      <button
-        onClick={() => router.push('/#services')}
-        className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white hover:text-white text-xs sm:text-sm font-medium transition-all duration-200"
-      >
-        <Briefcase className="w-3.5 h-3.5" />
-        Special Services
       </button>
     </div>
   );

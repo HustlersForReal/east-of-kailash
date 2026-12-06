@@ -81,7 +81,21 @@ const legalDocServices = [
 
 export function OurServices() {
   const roles = servicesData.filter((s) => roleSlugs.includes(s.slug));
-  const services = servicesData.filter((s) => !roleSlugs.includes(s.slug));
+  const groups = [
+    { title: 'Buyer, Seller & More', items: roles },
+    {
+      title: 'Government Approvals',
+      items: servicesData.filter((s) => ['liaisoning', 'authority-connection'].includes(s.slug)),
+    },
+    {
+      title: 'Deeds Registration',
+      items: servicesData.filter((s) => s.slug === 'deeds-registration'),
+    },
+    {
+      title: 'Other Services',
+      items: servicesData.filter((s) => ['renovation', 'relocation', 'loan-tax'].includes(s.slug)),
+    },
+  ];
 
   return (
     <section id="services" className="py-14 sm:py-20 md:py-24 lg:py-32 bg-white scroll-mt-20">
@@ -96,14 +110,19 @@ export function OurServices() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-          {roles.map((service) => (
-            <ServiceCard key={service.slug} service={service} />
-          ))}
-          {services.map((service) => (
-            <ServiceCard key={service.slug} service={service} />
-          ))}
-        </div>
+        {groups.map((group) => (
+          <div key={group.title} className="mb-12 sm:mb-14 last:mb-0">
+            <h3 className="mb-5 flex items-center gap-3 text-xl font-bold tracking-tight text-primary-navy sm:text-2xl">
+              <span className="h-7 w-1.5 shrink-0 bg-gold-accent sm:h-8" />
+              {group.title}
+            </h3>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+              {group.items.map((service) => (
+                <ServiceCard key={service.slug} service={service} />
+              ))}
+            </div>
+          </div>
+        ))}
 
         {/* End-To-End Property & Legal Support subsection — temporarily hidden.
         <div className="mt-14 sm:mt-16 pt-10 sm:pt-12 border-t border-border-color">

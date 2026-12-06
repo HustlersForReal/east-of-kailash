@@ -24,7 +24,6 @@ const services = [
   'East of Kailash Exclusive Properties',
   'DDA Flats Exclusive Properties',
   'Exclusive Luxury Property Services',
-  'Buy Exclusive Properties In Dubai',
   'Property Verification',
   'Sale Deed',
   'Gift Deed',

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import { Hero } from '@/components/Hero';
+import { BenefitsStrip } from '@/components/BenefitsStrip';
 import { FeaturedProperties } from '@/components/FeaturedProperties';
 import { WhatIsEOK } from '@/components/WhatIsEOK';
 import { ExploreEOK } from '@/components/ExploreEOK';
@@ -33,6 +34,7 @@ export default function Home() {
       <WhatIsEOK />
       <SaveMyMoney />
       <OurServices />
+      <BenefitsStrip />
       <ExploreEOK />
       <OriginStoryTeaser />
       {/* TODO: re-enable. Section is temporarily hidden on the homepage. */}
