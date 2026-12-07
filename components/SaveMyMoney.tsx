@@ -82,9 +82,9 @@ export function SaveMyMoney() {
     <section id="one-stop-shop" className="py-14 sm:py-20 md:py-24 lg:py-32 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10 sm:mb-14">
-          <span className="text-gold-accent font-semibold tracking-widest uppercase text-[11px] sm:text-xs mb-3 sm:mb-4 block">Why Choose Us</span>
+          <span className="text-gold-accent font-semibold tracking-widest uppercase text-[11px] sm:text-xs mb-3 sm:mb-4 block">Services You Won't Find Elsewhere</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary-navy mb-4 sm:mb-6 tracking-tight leading-[1.1]">
-            Your One Stop Shop For Everything Property.
+            Your One Stop Shop For Everything Property
           </h2>
           <p className="text-secondary-text text-base sm:text-lg leading-relaxed mb-4">
             From the founders of propertybaap.com, EastOfKailash.com is an entity which has been trusted and appreciated by thousands of property owners. An Actual One Stop Shop that provides comprehensive services covering your entire real estate journey at a single platform.
@@ -147,6 +147,28 @@ export function SaveMyMoney() {
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-6 border-[3px] border-gold-accent bg-gold-accent/10 px-5 sm:px-8 py-6 sm:py-8">
+          <h3 className="mb-5 flex items-center gap-3 text-xl font-extrabold tracking-tight text-primary-navy sm:text-2xl">
+            <span className="h-7 w-1.5 shrink-0 bg-gold-accent sm:h-8" />
+            Savings You Will Never Forget!
+          </h3>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              'Free Sale Deed Registration',
+              'Free Rent Agreement Registration',
+              'Free Property Mutation',
+              'Free Water & Electricity Mutation',
+              'Free Valuation Reports',
+              'Pay In Installments',
+            ].map((item) => (
+              <li key={item} className="flex items-center gap-2.5 border border-gold-accent/40 bg-white px-4 py-3 text-sm font-bold text-primary-navy">
+                <Check className="h-4 w-4 shrink-0 text-gold-accent" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

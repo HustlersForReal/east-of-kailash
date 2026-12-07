@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { ChevronDown, Menu, X, Home, MapPin, Plus, BarChart3, Star, Info, Camera, BookOpen, Handshake, Users, Search, MoreHorizontal, Building2, Briefcase } from 'lucide-react';
+import { ChevronDown, Menu, X, Home, MapPin, Plus, BarChart3, Star, Info, Camera, BookOpen, Handshake, Users, Search, MoreHorizontal, Building2, Briefcase, Landmark, FileSignature } from 'lucide-react';
 import { areaProfiles } from '@/lib/data';
 import { site } from '@/lib/site';
 import { WhatsAppLink } from './WhatsAppLink';
@@ -74,6 +74,12 @@ export function Navbar() {
                       <Link href="/mcd-booked" className="flex items-center gap-2.5 text-sm font-semibold text-secondary-text hover:text-gold-accent hover:bg-light-navy/60 rounded-md px-3 py-2.5 transition-all duration-150">
                         <Building2 className="w-4 h-4 text-gold-accent shrink-0" /> MCD Booked
                       </Link>
+                      <Link href="/authority-wise-services" className="flex items-center gap-2.5 text-sm font-semibold text-secondary-text hover:text-gold-accent hover:bg-light-navy/60 rounded-md px-3 py-2.5 transition-all duration-150">
+                        <Landmark className="w-4 h-4 text-gold-accent shrink-0" /> Authority Wise Services
+                      </Link>
+                      <Link href="/deeds" className="flex items-center gap-2.5 text-sm font-semibold text-secondary-text hover:text-gold-accent hover:bg-light-navy/60 rounded-md px-3 py-2.5 transition-all duration-150">
+                        <FileSignature className="w-4 h-4 text-gold-accent shrink-0" /> Explore Deeds
+                      </Link>
                       <Link href="#property-baap" className="flex items-center gap-2.5 text-sm font-semibold text-secondary-text hover:text-gold-accent hover:bg-light-navy/60 rounded-md px-3 py-2.5 transition-all duration-150">
                         <Briefcase className="w-4 h-4 text-gold-accent shrink-0" /> All Property Services
                       </Link>
@@ -123,6 +129,8 @@ export function Navbar() {
                 <Link href="/property-search" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-secondary-text hover:text-gold-accent hover:bg-light-navy/60 rounded-md transition-colors"><Search className="w-3.5 h-3.5 text-gold-accent shrink-0" />Property Search</Link>
                 <Link href="/circle-rates" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-secondary-text hover:text-gold-accent hover:bg-light-navy/60 rounded-md transition-colors"><BarChart3 className="w-3.5 h-3.5 text-gold-accent shrink-0" />Circle Rates</Link>
                 <Link href="/mcd-booked" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-secondary-text hover:text-gold-accent hover:bg-light-navy/60 rounded-md transition-colors"><Building2 className="w-3.5 h-3.5 text-gold-accent shrink-0" />MCD Booked</Link>
+              <Link href="/authority-wise-services" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-secondary-text hover:text-gold-accent hover:bg-light-navy/60 rounded-md transition-colors"><Landmark className="w-3.5 h-3.5 text-gold-accent shrink-0" />Authority Wise Services</Link>
+              <Link href="/deeds" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-secondary-text hover:text-gold-accent hover:bg-light-navy/60 rounded-md transition-colors"><FileSignature className="w-3.5 h-3.5 text-gold-accent shrink-0" />Explore Deeds</Link>
                 <Link href="#property-baap" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-secondary-text hover:text-gold-accent hover:bg-light-navy/60 rounded-md transition-colors"><Briefcase className="w-3.5 h-3.5 text-gold-accent shrink-0" />All Property Services</Link>
               </div>
             )}

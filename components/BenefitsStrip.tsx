@@ -1,11 +1,9 @@
 'use client';
 
 const benefits = [
-  'Pay in Installments',
-  'Free Sale Deed',
-  'Free Rent Agreement',
-  'Free Mutation',
-  'Free Water / Electricity Name Transfer',
+  'Pay In Installments',
+  'Complimentary Document Registration (sale deed, rent agreement)',
+  'Complimentary Property, Water & Electricity Mutation',
 ];
 
 /* The track shifts by exactly -50%, so the set must be repeated an even

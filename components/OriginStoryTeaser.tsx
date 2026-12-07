@@ -4,8 +4,8 @@ import { ArrowRight } from 'lucide-react';
 export function OriginStoryTeaser() {
   return (
     <section className="py-14 sm:py-20 md:py-24 lg:py-32 bg-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <span className="text-gold-accent font-semibold tracking-widest uppercase text-[11px] sm:text-xs mb-3 sm:mb-4 block">
+      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <span className="text-gold-accent font-semibold tracking-widest uppercase text-sm sm:text-base mb-3 sm:mb-4 block">
           Our Heritage
         </span>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary-navy mb-5 sm:mb-8 tracking-tight leading-[1.1]">

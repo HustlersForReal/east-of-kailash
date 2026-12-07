@@ -2,7 +2,8 @@
 
 const services = [
   '100% Verified Properties',
-  'Full Cheque Deals On Demand',
+  'Buy/Sell/Lease Assistance',
+  'Land/Outright Deals',
   'Zero Brokerage Deals For Buyers',
   'Direct Owner Deals',
   'Property Title Due Diligence',
@@ -23,7 +24,6 @@ const services = [
   'Old & dilapidated property services',
   'East of Kailash Exclusive Properties',
   'DDA Flats Exclusive Properties',
-  'Exclusive Luxury Property Services',
   'Property Verification',
   'Sale Deed',
   'Gift Deed',

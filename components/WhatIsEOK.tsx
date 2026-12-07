@@ -12,10 +12,7 @@ export function WhatIsEOK() {
           </svg>
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="text-gold-accent font-semibold tracking-widest uppercase text-[11px] sm:text-xs mb-3 sm:mb-4 block">
-            Who We Are
-          </span>
+        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 sm:mb-8 tracking-tight leading-[1.1]">
             What Is EastOfKailash.com?
           </h2>
@@ -33,8 +30,8 @@ export function WhatIsEOK() {
             </p>
           </div>
 
-          <p className="text-gold-accent font-extrabold tracking-[0.08em] uppercase text-xl sm:text-2xl lg:text-3xl mt-8 sm:mt-10 drop-shadow-[0_2px_12px_rgba(201,162,39,0.35)]">
-            Aapki Talaash, East of Kailash
+          <p className="text-gold-accent font-extrabold tracking-[0.08em] uppercase text-2xl sm:text-3xl lg:text-4xl mt-8 sm:mt-10 drop-shadow-[0_2px_12px_rgba(201,162,39,0.35)]">
+            Aapki Talaash, East of Kailash!
           </p>
         </div>
       </section>

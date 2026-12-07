@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Home as HomeIcon, BadgeIndianRupee, Key, Users, Globe, FileCheck, FileSignature, Landmark, Hammer, Truck, Wallet, Handshake, Scale, PenLine, Ruler, Building2, HardHat, Briefcase, ArrowRight } from 'lucide-react';
 import { servicesData } from '@/lib/data';
 import { site } from '@/lib/site';
@@ -28,11 +29,9 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 
 function ServiceCard({ service }: { service: typeof servicesData[number] }) {
   const Icon = iconMap[service.icon] || HomeIcon;
-  return (
-    <WhatsAppLink
-      message={`Hello ${site.name}, ${service.message}`}
-      className="group flex items-start gap-4 px-5 sm:px-6 py-5 sm:py-6 bg-white border-[3px] border-primary-navy hover:border-gold-accent hover:shadow-md transition-all duration-200 cursor-pointer"
-    >
+  const classes = "group flex items-start gap-4 px-5 sm:px-6 py-5 sm:py-6 bg-white border-[3px] border-primary-navy hover:border-gold-accent hover:shadow-md transition-all duration-200 cursor-pointer";
+  const content = (
+    <>
       <div className="w-11 h-11 rounded-lg bg-primary-navy flex items-center justify-center shrink-0 group-hover:bg-gold-accent transition-colors">
         <Icon className="w-5 h-5 text-white group-hover:text-primary-navy transition-colors" />
       </div>
@@ -45,11 +44,35 @@ function ServiceCard({ service }: { service: typeof servicesData[number] }) {
         </p>
       </div>
       <ArrowRight className="w-5 h-5 text-secondary-text/40 group-hover:text-gold-accent group-hover:translate-x-1 transition-all shrink-0 self-center" />
+    </>
+  );
+
+  if (roleSlugs.includes(service.slug)) {
+    return (
+      <Link href={`/solutions/${service.slug}`} className={classes}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <WhatsAppLink message={`Hello ${site.name}, ${service.message}`} className={classes}>
+      {content}
     </WhatsAppLink>
   );
 }
 
-const roleSlugs = ['buyer', 'seller', 'landlord', 'tenant', 'nri'];
+const roleSlugs = ['buyer', 'seller', 'nri', 'landlord', 'tenant', 'developer', 'real-estate-professional'];
+
+const roleCards = [
+  { slug: 'buyer', title: 'I am a Buyer', description: 'From exceptional professional advice to getting the right price.', icon: 'Home', message: 'I want to buy a property' },
+  { slug: 'seller', title: 'I am a Seller', description: 'From selling your property to buying a new one.', icon: 'BadgeIndianRupee', message: 'I want to sell my property' },
+  { slug: 'nri', title: 'I am a NRI', description: 'From NRI property assistance to compliances for maximum tax exemptions.', icon: 'Globe', message: 'I need NRI property assistance' },
+  { slug: 'landlord', title: 'I am a Landlord', description: 'From finding the right tenant to registering a rent agreement.', icon: 'Key', message: 'I want to rent out my property' },
+  { slug: 'tenant', title: 'I am a Tenant', description: 'From finding a good property to planning to buy your first one.', icon: 'Users', message: 'I want to rent a property' },
+  { slug: 'developer', title: 'I am a Builder/Developer', description: 'From bulk registrations to government approvals for your projects.', icon: 'HardHat', message: 'I need builder and developer assistance' },
+  { slug: 'real-estate-professional', title: 'I am a Real Estate Professional', description: 'From client documentation to complex liaisoning and bulk registration.', icon: 'Building', message: 'I need real estate professional assistance' },
+];
 
 const legalDocServices = [
   'All Deeds Drafting & Registration',
@@ -80,13 +103,9 @@ const legalDocServices = [
 ];
 
 export function OurServices() {
-  const roles = servicesData.filter((s) => roleSlugs.includes(s.slug));
+  const roles = roleCards;
   const groups = [
-    { title: 'Buyer, Seller & More', items: roles },
-    {
-      title: 'Government Approvals',
-      items: servicesData.filter((s) => ['liaisoning', 'authority-connection'].includes(s.slug)),
-    },
+    { title: 'Buyer, Seller & More', items: roles, hideHeading: true },
     {
       title: 'Deeds Registration',
       items: servicesData.filter((s) => s.slug === 'deeds-registration'),
@@ -101,9 +120,8 @@ export function OurServices() {
     <section id="services" className="py-14 sm:py-20 md:py-24 lg:py-32 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10 sm:mb-14">
-          <span className="text-gold-accent font-semibold tracking-widest uppercase text-[11px] sm:text-xs mb-3 sm:mb-4 block">Who Are You</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary-navy mb-4 sm:mb-6 tracking-tight leading-[1.1]">
-            Actions Speaks Louder Than Words
+            How Can We Help?
           </h2>
           <p className="text-secondary-text text-base sm:text-lg leading-relaxed">
             Whatever your property need is, we have got you covered. From beginning till the end every step with EastOfKailash.com is handled with care and total discretion.
@@ -112,15 +130,31 @@ export function OurServices() {
 
         {groups.map((group) => (
           <div key={group.title} className="mb-12 sm:mb-14 last:mb-0">
-            <h3 className="mb-5 flex items-center gap-3 text-xl font-bold tracking-tight text-primary-navy sm:text-2xl">
-              <span className="h-7 w-1.5 shrink-0 bg-gold-accent sm:h-8" />
-              {group.title}
-            </h3>
+            {!group.hideHeading && (
+              <h3 className="mb-5 flex items-center gap-3 text-xl font-bold tracking-tight text-primary-navy sm:text-2xl">
+                <span className="h-7 w-1.5 shrink-0 bg-gold-accent sm:h-8" />
+                {group.title}
+              </h3>
+            )}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
               {group.items.map((service) => (
                 <ServiceCard key={service.slug} service={service} />
               ))}
             </div>
+            {group.hideHeading && (
+              <div className="mt-5 border-[3px] border-primary-navy bg-page-bg px-5 sm:px-6 py-5 sm:py-6">
+                <h4 className="mb-2 text-base font-extrabold text-primary-navy sm:text-lg">Government Approvals / Property Liaisoning</h4>
+                <p className="text-sm text-secondary-text leading-relaxed sm:text-base">
+                  Complex government approvals and liaisoning assistance across all building authorities - MCD, L&DO, SRO, NDMC, DDA, Property Tax Department, BSES, DJB, ETC.
+                </p>
+                <Link
+                  href="/authority-wise-services"
+                  className="mt-4 inline-flex items-center gap-2 border-[3px] border-primary-navy bg-white px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-primary-navy transition-colors hover:border-gold-accent hover:bg-gold-accent"
+                >
+                  Explore Liaisoning <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            )}
           </div>
         ))}
 

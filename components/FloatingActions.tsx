@@ -15,7 +15,7 @@ export function FloatingActions() {
   return (
     <>
       <a
-        href={`tel:${site.phone}`}
+        href={`tel:+${site.phone}`}
         aria-label={`Call ${site.name} on ${site.phoneDisplay}`}
         className="fixed left-4 bottom-4 sm:left-6 sm:bottom-6 z-30 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-primary-navy text-white shadow-lg shadow-primary-navy/25 hover:bg-gold-accent hover:text-primary-navy transition-colors duration-300"
       >

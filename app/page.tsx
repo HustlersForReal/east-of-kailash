@@ -7,6 +7,8 @@ import { WhatIsEOK } from '@/components/WhatIsEOK';
 import { ExploreEOK } from '@/components/ExploreEOK';
 import { OriginStoryTeaser } from '@/components/OriginStoryTeaser';
 import { OurServices } from '@/components/OurServices';
+import { CustomizedDeeds } from '@/components/CustomizedDeeds';
+import { ServicesAtAGlance } from '@/components/ServicesAtAGlance';
 import { SaveMyMoney } from '@/components/SaveMyMoney';
 // TODO: re-enable. Section is temporarily hidden on the homepage.
 // import { StrategicPartnerships } from '@/components/StrategicPartnerships';
@@ -34,6 +36,8 @@ export default function Home() {
       <WhatIsEOK />
       <SaveMyMoney />
       <OurServices />
+      <CustomizedDeeds />
+      <ServicesAtAGlance />
       <BenefitsStrip />
       <ExploreEOK />
       <OriginStoryTeaser />
