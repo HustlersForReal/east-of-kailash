@@ -33,10 +33,10 @@ export function Hero() {
         <Subtitle />
         <SearchSection />
         <Chips />
-        <div className="mt-7 sm:mt-9">
+        <div className="mt-3 sm:mt-9">
           <ReferEarn />
         </div>
-        <div className="mt-6 flex justify-center sm:mt-8">
+        <div className="mt-3 flex justify-center sm:mt-8">
           <Link
             href="/#services-at-a-glance"
             className="border border-gold-accent/70 bg-white/5 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-gold-accent transition-colors hover:bg-gold-accent hover:text-primary-navy sm:text-xs"
@@ -75,7 +75,7 @@ function RolePills() {
   );
 
   return (
-    <div className="mb-12 w-full sm:mb-16 lg:mb-20">
+    <div className="mb-8 w-full sm:mb-16 lg:mb-20">
       <div className="hidden flex-wrap justify-center gap-2 sm:flex">{roles.map(pill)}</div>
       <div className="thin-scroll flex gap-2 overflow-x-auto px-1 sm:hidden">{roles.map(pill)}</div>
     </div>
@@ -365,7 +365,7 @@ function SearchSection() {
 function Chips() {
   const router = useRouter();
   return (
-    <div className="mb-3.5 w-full sm:mb-5">
+    <div className="mb-2 w-full sm:mb-5">
       <div className="flex max-w-full flex-nowrap items-center justify-center gap-1.5 px-1">
       <button
         type="button"
@@ -384,7 +384,7 @@ function Chips() {
       </WhatsAppLink>
       </div>
       <div className="mt-2 flex w-full justify-center">
-        <span className="inline-flex items-center rounded-full border-2 border-gold-accent/70 bg-gold-accent/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-gold-accent sm:text-xs">
+        <span className="inline-flex items-center rounded-full border-2 border-gold-accent/70 bg-gold-accent/10 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-gold-accent sm:text-sm">
           Caution: Connect Before You Invest
         </span>
       </div>
