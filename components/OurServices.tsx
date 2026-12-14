@@ -115,7 +115,7 @@ export function OurServices() {
 
   const groups = [
     { title: 'Buyer, Seller & More', items: roles, hideHeading: true },
-    { title: 'More Service', items: moreServiceCards },
+    { title: 'More Services', items: moreServiceCards },
   ];
 
   return (
