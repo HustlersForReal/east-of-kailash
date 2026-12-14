@@ -23,14 +23,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const blog = blogs.find((b) => b.slug === slug);
   if (!blog) return { title: 'Blog Not Found' };
-  return pageMetadata({
+  return {
+    ...pageMetadata({
     title: blog.title,
     description: blog.excerpt,
     path: `/blogs/${blog.slug}`,
     image: blog.image,
     type: 'article',
     publishedTime: new Date(blog.date).toISOString(),
-  });
+    }),
+    keywords: [blog.category, blog.title, 'property', 'Delhi'],
+  };
 }
 
 function Block({ block }: { block: BlogBlock }) {

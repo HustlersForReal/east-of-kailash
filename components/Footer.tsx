@@ -129,7 +129,7 @@ export function FooterFinal({
             <div>
               <h2 className="mb-4 font-extrabold text-4xl tracking-[-0.03em] text-primary-navy sm:text-6xl">Get Private Consultation</h2>
               <p className="mx-auto max-w-md font-sans text-sm leading-relaxed text-secondary-text sm:text-base lg:mx-0">
-                Need discreet, one-on-one guidance on your property matter? Share your details and a senior Property Baap consultant will reach out to you directly and confidentially.
+                Need discreet, one-on-one guidance on your property matter? Share your details and a senior EastOfKailash.com consultant will reach out to you directly and confidentially.
               </p>
             </div>
             <form onSubmit={handleContactSubmit} className="grid gap-3 rounded-xl border border-border-color bg-white p-4 sm:grid-cols-2 sm:p-6">

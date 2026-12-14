@@ -183,8 +183,8 @@ export function FeaturedProperties() {
   return (
     <section id="live-demand" className="py-14 sm:py-20 md:py-24 lg:py-32 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 gap-4 sm:gap-6">
-          <div className="mx-auto max-w-2xl text-center sm:mx-0 sm:text-left">
+        <div className="mb-8 flex flex-col gap-4 sm:mb-12">
+          <div className="mx-auto max-w-2xl text-center">
             <span className="text-gold-accent font-semibold tracking-widest uppercase text-sm sm:text-base mb-3 sm:mb-4 flex items-center justify-center gap-2 sm:justify-start">
               <Flame className="w-3.5 h-3.5" />
               Live Listings
@@ -195,14 +195,8 @@ export function FeaturedProperties() {
             <p className="text-secondary-text text-base sm:text-lg">
               Handpicked properties currently available across East of Kailash. Found your match? Get in touch.
             </p>
-            <WhatsAppLink
-              message="Hello EastOfKailash.com, Connect Me To A Property Expert."
-              className="mt-5 inline-flex items-center justify-center gap-2 bg-primary-navy px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-gold-accent hover:text-primary-navy"
-            >
-              Get Experts Assistance
-            </WhatsAppLink>
           </div>
-          <div className="flex gap-2 shrink-0">
+          <div className="flex justify-center gap-2">
             <button
               onClick={() => setTab('sale')}
               className={`px-5 py-2.5 text-xs font-semibold uppercase tracking-wider border transition-all duration-200 ${
@@ -236,6 +230,15 @@ export function FeaturedProperties() {
               ))}
             </motion.div>
           </div>
+        </div>
+
+        <div className="mt-8 flex justify-center">
+          <WhatsAppLink
+            message="Hello EastOfKailash.com, Connect Me To A Property Expert."
+            className="inline-flex items-center justify-center gap-2 border-[3px] border-primary-navy bg-primary-navy px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-gold-accent hover:bg-gold-accent hover:text-primary-navy"
+          >
+            Get Experts Assistance
+          </WhatsAppLink>
         </div>
 
         {totalPages > 1 && (

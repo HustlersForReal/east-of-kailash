@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Calculator } from 'lucide-react';
+import { Calculator, ArrowRight } from 'lucide-react';
 import { Dropdown, type DropdownOption } from '@/components/ui/Dropdown';
 import { WhatsAppLink } from '@/components/WhatsAppLink';
 import { site } from '@/lib/site';
@@ -127,7 +127,7 @@ export function StampDutyCalculator() {
         message={`Hello ${site.name}, I checked the stamp duty (₹${inr(total)}) and need help with registration.`}
         className="mt-4 inline-flex items-center justify-center gap-2 bg-primary-navy hover:bg-gold-accent text-white hover:text-primary-navy px-6 py-3 text-xs font-semibold uppercase tracking-wider transition-colors w-full"
       >
-        Need Help With Registration?
+        Connect With A Tax Expert <ArrowRight className="h-4 w-4" />
       </WhatsAppLink>
     </div>
   );

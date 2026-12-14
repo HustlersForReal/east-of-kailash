@@ -1,5 +1,6 @@
 'use client';
 
+
 import Link from 'next/link';
 import { Home as HomeIcon, BadgeIndianRupee, Key, Users, Globe, FileCheck, FileSignature, Landmark, Hammer, Truck, Wallet, Handshake, Scale, PenLine, Ruler, Building2, HardHat, Briefcase, ArrowRight } from 'lucide-react';
 import { servicesData } from '@/lib/data';
@@ -104,16 +105,17 @@ const legalDocServices = [
 
 export function OurServices() {
   const roles = roleCards;
+  const moreServiceCards = [
+    { slug: 'renovation', title: 'I Need Renovation', description: 'From renovation to vastu consultation.', icon: 'Hammer', message: 'I need renovation assistance' },
+    { slug: 'relocation', title: 'I Need Relocation', description: 'From relocation to new home settlement.', icon: 'Truck', message: 'I need relocation assistance' },
+    { slug: 'loan-tax', title: 'I Need Loan/Tax Assistance', description: 'From taking a loan to paying the capital gain tax.', icon: 'Wallet', message: 'I need loan or tax assistance' },
+  ];
+
+  const authorities = ["MCD","DDA","SRO","L&DO","NDMC","Property Tax Department","BSES / TPDDL","DJB"];
+
   const groups = [
     { title: 'Buyer, Seller & More', items: roles, hideHeading: true },
-    {
-      title: 'Deeds Registration',
-      items: servicesData.filter((s) => s.slug === 'deeds-registration'),
-    },
-    {
-      title: 'Other Services',
-      items: servicesData.filter((s) => ['renovation', 'relocation', 'loan-tax'].includes(s.slug)),
-    },
+    { title: 'More Service', items: moreServiceCards },
   ];
 
   return (
@@ -121,7 +123,7 @@ export function OurServices() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary-navy mb-4 sm:mb-6 tracking-tight leading-[1.1]">
-            How Can We Help?
+            What Can We Help You With?
           </h2>
           <p className="text-secondary-text text-base sm:text-lg leading-relaxed">
             Whatever your property need is, we have got you covered. From beginning till the end every step with EastOfKailash.com is handled with care and total discretion.
@@ -142,19 +144,36 @@ export function OurServices() {
               ))}
             </div>
             {group.hideHeading && (
-              <div className="mt-5 border-[3px] border-primary-navy bg-page-bg px-5 sm:px-6 py-5 sm:py-6">
-                <h4 className="mb-2 text-base font-extrabold text-primary-navy sm:text-lg">Government Approvals / Property Liaisoning</h4>
-                <p className="text-sm text-secondary-text leading-relaxed sm:text-base">
-                  Complex government approvals and liaisoning assistance across all building authorities - MCD, L&DO, SRO, NDMC, DDA, Property Tax Department, BSES, DJB, ETC.
-                </p>
-                <Link
-                  href="/authority-wise-services"
-                  className="mt-4 inline-flex items-center gap-2 border-[3px] border-primary-navy bg-white px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-primary-navy transition-colors hover:border-gold-accent hover:bg-gold-accent"
-                >
-                  Explore Liaisoning <ArrowRight className="h-4 w-4" />
-                </Link>
+              <div className="mt-8 border-[3px] border-primary-navy border-t-[6px] border-t-gold-accent bg-page-bg p-5 sm:p-7">
+                <div className="mb-6 flex items-center gap-3 border-b border-border-color pb-4">
+                  <span className="h-6 w-1.5 shrink-0 bg-gold-accent sm:h-7" />
+                  <h3 className="text-lg font-extrabold tracking-tight text-primary-navy sm:text-xl">
+                    Government Approvals / Property Liaisoning
+                  </h3>
+                </div>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {authorities.map((name) => (
+                    <WhatsAppLink
+                      key={name}
+                      message={`Hello EastOfKailash.com, I Need Assistance For ${name}.`}
+                      className="group flex items-center justify-between gap-2 border-[3px] border-primary-navy bg-white px-3 py-4 text-left transition-colors hover:border-gold-accent hover:bg-gold-accent/10 sm:px-4"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <span className="h-2.5 w-2.5 shrink-0 bg-gold-accent" />
+                        <span className="text-[11px] font-bold uppercase leading-tight tracking-wide text-primary-navy sm:text-xs">{name}</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-secondary-text/50 transition-colors group-hover:text-gold-accent" />
+                    </WhatsAppLink>
+                  ))}
+                </div>
+                <div className="mt-6 flex justify-center">
+                  <Link href="/authority-wise-services" className="inline-flex items-center gap-2 border-[3px] border-primary-navy bg-gold-accent px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary-navy transition-colors hover:border-gold-accent hover:bg-primary-navy hover:text-white sm:text-sm">
+                    View All Authorities <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
             )}
+
           </div>
         ))}
 

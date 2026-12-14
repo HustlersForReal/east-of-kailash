@@ -27,7 +27,7 @@ export const blogs: Blog[] = [
     image: '/east-of-kailash-images/block-c/01.jpeg',
     excerpt:
       'Seven residential blocks, one DDA pocket and two community centres — what actually differs between Block A and Block G, and which pocket suits buyers, investors and tenants.',
-    readTime: '10 min read',
+    readTime: '4 min read',
     content: [
       {
         type: 'p',
@@ -103,7 +103,7 @@ export const blogs: Blog[] = [
     image: '/east-of-kailash-images/community-centre-1/01.jpeg',
     excerpt:
       'Male 6%, female 4%, joint 5% — plus 1% registration. Then the MCD e-mutation. The full post-deal money trail, with the documents the sub-registrar and the MCD actually ask for.',
-    readTime: '10 min read',
+    readTime: '4 min read',
     content: [
       {
         type: 'p',
@@ -186,7 +186,7 @@ export const blogs: Blog[] = [
     image: '/east-of-kailash-images/block-a/01.jpeg',
     excerpt:
       'Planned by the DDA across the 1960s and 1970s on Delhi\u2019s southern edge, East of Kailash grew from plotted blocks into the colony families refuse to leave.',
-    readTime: '8 min read',
+    readTime: '4 min read',
     content: [
       {
         type: 'p',

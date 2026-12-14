@@ -7,17 +7,17 @@ export function Insights() {
   return (
     <section className="py-14 sm:py-20 md:py-24 lg:py-32 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-14 gap-4 sm:gap-6">
-          <div className="max-w-2xl">
-            <span className="text-gold-accent font-semibold tracking-widest uppercase text-[11px] sm:text-xs mb-3 sm:mb-4 block">Knowledge</span>
+        <div className="mb-10 flex flex-col gap-4 sm:mb-14 sm:gap-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-gold-accent font-semibold tracking-widest uppercase text-sm sm:text-base mb-3 sm:mb-4 block">Knowledge</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary-navy mb-3 sm:mb-4 tracking-tight">
-              Insights from East of Kailash
+              The Blogs
             </h2>
             <p className="text-secondary-text text-base sm:text-lg">
               Market trends, locality guides, and property updates from South Delhi&apos;s most balanced postcode.
             </p>
           </div>
-          <Link href="/blogs" className="inline-flex items-center gap-2 text-primary-navy font-semibold hover:text-gold-accent transition-colors group">
+          <Link href="/blogs" className="mx-auto inline-flex items-center gap-2 text-primary-navy font-semibold hover:text-gold-accent transition-colors group">
             View All Insights
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>

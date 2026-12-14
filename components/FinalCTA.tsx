@@ -19,10 +19,10 @@ export function FinalCTA() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight tracking-tight">
-          Looking for Property in East of Kailash?
+          Looking For A Property Or Property Services In East of Kailash?
         </h2>
         <p className="text-base sm:text-lg md:text-xl text-light-navy/60 mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed">
-          Whether you&apos;re buying, selling or renting, discover the right property with hyperlocal expertise.
+          Whether you&apos;re buying, selling, renting or need a property service; Reach us for our dedicated and undisputed hyper-local expertise.
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
           <Link
@@ -32,29 +32,29 @@ export function FinalCTA() {
             Explore Properties
           </Link>
           <a
-            href={site.whatsapp('Hello EastOfKailash.com, I would like to talk to an expert about property in East of Kailash.')}
+            href={site.whatsapp('Hello EastOfKailash.com, I Need To Consult An Expert.')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-white/20 text-white hover:border-white/40 hover:bg-white/5 px-8 sm:px-10 py-3.5 sm:py-4 text-sm font-semibold uppercase tracking-wider transition-all duration-300"
           >
             <MessageCircle className="w-4 h-4" />
-            Talk to an Expert
+            Talk To An Expert
           </a>
         </div>
 
         <div className="mt-10 border-t border-white/20 pt-8">
           <p className="text-base font-bold text-white sm:text-lg">
-            Looking For Property Or Property Services In 110024?
+            Looking For A Property Or Property Services In 110024?
           </p>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-light-navy/60 sm:text-base">
-            Our sister portal covers Lajpat Nagar, Defence Colony and Pincode 110024.
+            Whether you&apos;re buying, selling, renting or need a property service; Reach us for our dedicated and undisputed hyper-local expertise.
           </p>
           <button
             type="button"
             onClick={() => setLeaveOpen(true)}
-            className="mt-5 border-2 border-gold-accent px-8 py-3 text-sm font-bold uppercase tracking-wider text-gold-accent transition-colors hover:bg-gold-accent hover:text-primary-navy"
+            className="mt-5 border-2 border-[#14213D] bg-[#14213D] px-8 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-transparent hover:text-[#14213D]"
           >
-            Visit 110024.com
+            Explore 110024
           </button>
         </div>
       </div>
@@ -85,7 +85,7 @@ export function FinalCTA() {
               </button>
               <a
                 href={OTHER_PORTAL}
-                className="flex-1 border-[3px] border-primary-navy bg-gold-accent px-4 py-3 text-sm font-bold uppercase tracking-wider text-primary-navy transition-colors hover:bg-primary-navy hover:text-white"
+                className="flex-1 border-[3px] border-[#14213D] bg-[#14213D] px-4 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-transparent hover:text-[#14213D]"
               >
                 Continue
               </a>

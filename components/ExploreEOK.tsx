@@ -18,7 +18,7 @@ export function ExploreEOK() {
             Explore East of Kailash
           </h2>
           <p className="text-secondary-text text-base sm:text-lg">
-            Discover the Blocks A&ndash;G, DDA flats, amenities and commercial hubs that make East of Kailash unique.
+            Discover the neighbourhoods, markets, residential pockets and every locality that comes under New Delhi - 110065.
           </p>
         </div>
 

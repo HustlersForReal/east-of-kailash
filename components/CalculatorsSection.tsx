@@ -17,16 +17,12 @@ export function CalculatorsSection() {
   return (
     <section id="calculators" className="py-14 sm:py-20 md:py-24 lg:py-32 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-8 sm:mb-10">
-          <span className="text-gold-accent font-semibold tracking-widest uppercase text-[11px] sm:text-xs mb-3 sm:mb-4 block">
-            Free Tools
-          </span>
+        <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary-navy mb-3 sm:mb-4 tracking-tight leading-[1.1]">
-            Work Out Your Costs Before You Move
+            Stamp Duty Calculator
           </h2>
-          <p className="text-secondary-text text-base sm:text-lg">
-            The actual numbers behind a Delhi property deal: what the government will charge you,
-            and what a rent agreement will run you.
+                    <p className="text-secondary-text text-base sm:text-lg">
+            {tab === 'stamp' ? 'Work Out Your Costs Before You Invest' : 'What a rent agreement will cost you.'}
           </p>
         </div>
 

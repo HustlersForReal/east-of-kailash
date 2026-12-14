@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Search, MapPin, Building2, TrendingUp, Plus, Briefcase, Send, Landmark } from 'lucide-react';
+import { Search, MapPin, Building2, TrendingUp, Plus, Briefcase, Send, Landmark, Users } from 'lucide-react';
 import { areaProfiles } from '@/lib/data';
 import { ServicesMarquee } from './ServicesMarquee';
 import { WhatsAppLink } from './WhatsAppLink';
@@ -365,35 +365,29 @@ function SearchSection() {
 function Chips() {
   const router = useRouter();
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-3.5 sm:mb-5 max-w-full px-1">
+    <div className="mb-3.5 w-full sm:mb-5">
+      <div className="flex max-w-full flex-nowrap items-center justify-center gap-1.5 px-1">
       <button
-        onClick={() => router.push('/list-your-property')}
-        className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-gold-accent hover:bg-gold-accent/90 border border-gold-accent text-primary-navy text-xs sm:text-sm font-semibold transition-all duration-200"
-      >
-        <Plus className="w-3.5 h-3.5" />
-        List Your Property
-      </button>
-      <button
-        onClick={() => router.push('/submit-your-requirement')}
-        className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-gold-accent hover:bg-gold-accent/90 border border-gold-accent text-primary-navy text-xs sm:text-sm font-semibold transition-all duration-200"
-      >
-        <Send className="w-3.5 h-3.5" />
-        Submit Your Requirement
-      </button>
-      <button
+        type="button"
         onClick={() => router.push('/authority-wise-services')}
-        className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white hover:text-white text-xs sm:text-sm font-medium transition-all duration-200"
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-gold-accent/70 bg-white/10 px-3 py-2.5 text-[11px] font-bold tracking-tight text-white backdrop-blur-md transition-all duration-200 hover:border-gold-accent hover:text-gold-accent sm:px-4 sm:text-sm"
       >
-        <Landmark className="w-3.5 h-3.5" />
+        <Landmark className="h-3.5 w-3.5" />
         Government Approvals
       </button>
       <WhatsAppLink
         message="Hello EastOfKailash.com, I Want To Get A Private Consultation."
-        className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white hover:text-white text-xs sm:text-sm font-medium transition-all duration-200"
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-gold-accent/70 bg-white/10 px-3 py-2.5 text-[11px] font-bold tracking-tight text-white backdrop-blur-md transition-all duration-200 hover:border-gold-accent hover:text-gold-accent sm:px-4 sm:text-sm"
       >
-        <Briefcase className="w-3.5 h-3.5" />
+        <Users className="h-3.5 w-3.5" />
         Get Private Consultation
       </WhatsAppLink>
+      </div>
+      <div className="mt-2 flex w-full justify-center">
+        <span className="inline-flex items-center rounded-full border-2 border-gold-accent/70 bg-gold-accent/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-gold-accent sm:text-xs">
+          Caution: Connect Before You Invest
+        </span>
+      </div>
     </div>
   );
 }

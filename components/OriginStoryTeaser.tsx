@@ -18,7 +18,7 @@ export function OriginStoryTeaser() {
           href="/origin-and-story"
           className="inline-flex items-center justify-center gap-2 bg-primary-navy hover:bg-gold-accent text-white hover:text-primary-navy px-8 sm:px-10 py-3.5 sm:py-4 text-sm font-semibold uppercase tracking-wider transition-all duration-300"
         >
-          View Full Origin
+          Read More
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
