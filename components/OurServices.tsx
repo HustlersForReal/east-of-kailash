@@ -1,8 +1,10 @@
 'use client';
 
+import { useState } from 'react';
+
 
 import Link from 'next/link';
-import { Home as HomeIcon, BadgeIndianRupee, Key, Users, Globe, FileCheck, FileSignature, Landmark, Hammer, Truck, Wallet, Handshake, Scale, PenLine, Ruler, Building2, HardHat, Briefcase, ArrowRight } from 'lucide-react';
+import { Home as HomeIcon, BadgeIndianRupee, Key, Users, Globe, FileCheck, FileSignature, Landmark, Hammer, Truck, Wallet, Handshake, Scale, PenLine, Ruler, Building2, HardHat, Briefcase, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { servicesData } from '@/lib/data';
 import { site } from '@/lib/site';
 import { WhatsAppLink } from './WhatsAppLink';
@@ -111,7 +113,9 @@ export function OurServices() {
     { slug: 'loan-tax', title: 'I Need Loan/Tax Assistance', description: 'From taking a loan to paying the capital gain tax.', icon: 'Wallet', message: 'I need loan or tax assistance' },
   ];
 
-  const authorities = ["MCD","DDA","SRO","L&DO","NDMC","Property Tax Department","BSES / TPDDL","DJB"];
+  const authorities = [{"name":"MCD","full":"Municipal Corporation of Delhi","services":["Building plan drafting & sanctioning","Regularisation (red stamp / blacklist removal)","Completion Certificate (C.C.)","Demolition protection","Plan sanctioning","Occupancy Certificate","Property Tax Assessment"]},{"name":"DDA","full":"Delhi Development Authority","services":["Freehold conversion","Land use conversion (CLU)","Mutation at DDA","Departmental permissions","Auction assistance","DDA allotment transfer"]},{"name":"SRO","full":"Sub-Registrar Office","services":["All deed registration","Title verification","Will registration","Succession certificate","Power of Attorney registration","Encumbrance Certificate"]},{"name":"L&DO","full":"Land & Development Office","services":["Leasehold to Freehold conversion","Ground rent clearance","No Objection Certificate (NOC)","Mutation at L&DO","Premium payment assistance","Substitution of property"]},{"name":"NDMC","full":"New Delhi Municipal Council","services":["Lutyens Delhi area services","Special area clearances","Premium property documentation","Building plan approval","Occupancy Certificate"]},{"name":"Property Tax","full":"Property Tax Department","services":["Tax assessment","Amnesty scheme benefits","Revenue records","Mutation of property","Tax clearance certificate"]},{"name":"RERA","full":"Real Estate Regulatory Authority","services":["Project registration","Complaint filing","Builder compliance","Buyer protection","Refund claims"]},{"name":"DJB","full":"Delhi Jal Board","services":["Water connection","Sewer connection","No dues certificate","Connection transfer","Bill correction"]},{"name":"BSES/TPDDL","full":"Power Distribution Companies","services":["New connection","Load enhancement","Name transfer","No dues certificate","Meter correction"]},{"name":"Delhi Police","full":"Delhi Police Authorities","services":["Property verification NOC","Tenant verification","Security clearance","Character certificate","Arms license property verification"]}];
+  const [activeAuthority, setActiveAuthority] = useState(0);
+  const active = authorities[activeAuthority];
 
   const groups = [
     { title: 'Buyer, Seller & More', items: roles, hideHeading: true },
@@ -144,30 +148,47 @@ export function OurServices() {
               ))}
             </div>
             {group.hideHeading && (
-              <div className="mt-8 border-[3px] border-primary-navy border-t-[6px] border-t-gold-accent bg-page-bg p-5 sm:p-7">
-                <div className="mb-6 flex items-center gap-3 border-b border-border-color pb-4">
+              <div id="government-approvals" className="mt-8 scroll-mt-24 border-[3px] border-primary-navy border-t-[6px] border-t-gold-accent bg-page-bg p-5 sm:p-7">
+                <div className="mb-5 flex items-center gap-3 border-b border-border-color pb-4">
                   <span className="h-6 w-1.5 shrink-0 bg-gold-accent sm:h-7" />
                   <h3 className="text-lg font-extrabold tracking-tight text-primary-navy sm:text-xl">
                     Government Approvals / Property Liaisoning
                   </h3>
                 </div>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {authorities.map((name) => (
-                    <WhatsAppLink
-                      key={name}
-                      message={`Hello EastOfKailash.com, I Need Assistance For ${name}.`}
-                      className="group flex items-center justify-between gap-2 border-[3px] border-primary-navy bg-white px-3 py-4 text-left transition-colors hover:border-gold-accent hover:bg-gold-accent/10 sm:px-4"
+                <div className="thin-scroll scrollbar-hide -mx-5 mb-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
+                  {authorities.map((a, i) => (
+                    <button
+                      key={a.name}
+                      type="button"
+                      onClick={() => setActiveAuthority(i)}
+                      className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-colors sm:px-5 sm:text-sm ${i === activeAuthority ? 'bg-primary-navy text-gold-accent' : 'border border-primary-navy bg-white text-primary-navy hover:bg-gold-accent/10'}`}
                     >
-                      <span className="flex items-center gap-2.5">
-                        <span className="h-2.5 w-2.5 shrink-0 bg-gold-accent" />
-                        <span className="text-[11px] font-bold uppercase leading-tight tracking-wide text-primary-navy sm:text-xs">{name}</span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-secondary-text/50 transition-colors group-hover:text-gold-accent" />
-                    </WhatsAppLink>
+                      {a.name}
+                    </button>
                   ))}
                 </div>
+                <div className="border-[3px] border-primary-navy bg-white p-5 sm:p-6">
+                  <h4 className="text-base font-extrabold text-primary-navy sm:text-lg">{active.full} ({active.name})</h4>
+                  <div className="mb-4 mt-2 h-1 w-12 bg-gold-accent" />
+                  <ul className="grid gap-2 sm:grid-cols-2">
+                    {active.services.map((service) => (
+                      <li key={service} className="flex items-start gap-2 bg-page-bg px-3 py-2.5">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-accent" />
+                        <span className="text-xs font-medium leading-snug text-secondary-text sm:text-sm">{service}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-5 border-t border-border-color pt-4 text-center">
+                    <WhatsAppLink
+                      message={`*Hello, EastOfKailash.com! I need liaisoning help at ${active.name}*`}
+                      className="inline-flex items-center justify-center border-[3px] border-primary-navy bg-gold-accent px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary-navy transition-colors hover:border-gold-accent hover:bg-primary-navy hover:text-white sm:text-sm"
+                    >
+                      Consult For {active.name} Work
+                    </WhatsAppLink>
+                  </div>
+                </div>
                 <div className="mt-6 flex justify-center">
-                  <Link href="/authority-wise-services" className="inline-flex items-center gap-2 border-[3px] border-primary-navy bg-gold-accent px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary-navy transition-colors hover:border-gold-accent hover:bg-primary-navy hover:text-white sm:text-sm">
+                  <Link href="/authority-wise-services" className="inline-flex items-center gap-2 border-[3px] border-primary-navy bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary-navy transition-colors hover:border-gold-accent hover:bg-gold-accent sm:text-sm">
                     View All Authorities <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>

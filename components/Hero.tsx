@@ -369,7 +369,7 @@ function Chips() {
       <div className="flex max-w-full flex-nowrap items-center justify-center gap-1.5 px-1">
       <button
         type="button"
-        onClick={() => router.push('/authority-wise-services')}
+        onClick={() => document.getElementById('government-approvals')?.scrollIntoView({ behavior: 'smooth' })}
         className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-gold-accent/70 bg-white/10 px-3 py-2.5 text-[11px] font-bold tracking-tight text-white backdrop-blur-md transition-all duration-200 hover:border-gold-accent hover:text-gold-accent sm:px-4 sm:text-sm"
       >
         <Landmark className="h-3.5 w-3.5" />
